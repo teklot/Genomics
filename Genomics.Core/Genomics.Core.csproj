@@ -2,7 +2,6 @@
 
   <PropertyGroup>
     <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
-    <Nullable>disable</Nullable>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <Title>Genomics.Core</Title>
     <Description>Genomics.Core is the foundational package for the Genomics .NET ecosystem. Provides strongly typed domain primitives: genomic coordinates, loci, regions, chromosomes, contigs, samples, variants, and alleles.</Description>

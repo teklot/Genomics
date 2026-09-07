@@ -30,5 +30,3 @@ This repository grew out of a software engineer's ramp-up: joining a genomics pr
 | `Genomics.Core/` | Strongly typed domain primitives — genomic coordinates, loci, regions, sequences, variants (netstandard2.0 + net10.0) |
 | `Genomics.Core.Tests/` | Unit tests |
 | `Genomics.Benchmarks/` | BenchmarkDotNet suites (landing as features ship) |
-
-Next up: `GenomePosition`, `GenomeInterval`, coordinate semantics, then FASTA/FASTQ streaming parsers.
