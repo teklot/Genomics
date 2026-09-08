@@ -4,12 +4,12 @@
     <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <Title>Genomics.Core</Title>
-    <Description>Genomics.Core is the foundational package for the Genomics .NET ecosystem. Provides strongly typed domain primitives: genomic coordinates, loci, regions, chromosomes, contigs, samples, variants, and alleles.</Description>
+    <Description>Genomics.Core is the foundational package for the Genomics .NET ecosystem. Provides strongly typed domain primitives: genomic coordinates, loci, regions, chromosomes, contigs, samples, variants, and alleles, plus interval algebra, normalized interval/region sets, and a settled interval-index tree.</Description>
     <PackageId>Genomics.Core</PackageId>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
-    <PackageTags>Genomics;Bioinformatics;DNA;Sequencing;DomainModel;Variant;Coordinates;dotnet-library</PackageTags>
-    <PackageReleaseNotes>Domain foundation: coordinates, loci, regions, sequences, and variant primitives.</PackageReleaseNotes>
+    <PackageTags>Genomics;Bioinformatics;DNA;Sequencing;DomainModel;Variant;Coordinates;Interval;dotnet-library</PackageTags>
+    <PackageReleaseNotes>Domain foundation: coordinates, loci, regions, sequences, variant primitives, interval algebra, interval/region sets, and IntervalTree.</PackageReleaseNotes>
     <PackageProjectUrl>https://github.com/teklot/Genomics</PackageProjectUrl>
     <RepositoryUrl>https://github.com/teklot/Genomics.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>

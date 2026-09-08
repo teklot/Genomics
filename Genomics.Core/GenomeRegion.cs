@@ -59,6 +59,115 @@ public readonly record struct GenomeRegion(Chromosome Chromosome, GenomeInterval
     /// <returns>True when both regions are valid, on the same chromosome, and share at least one coordinate.</returns>
     public bool Overlaps(GenomeRegion other) => IsValid && other.IsValid && Chromosome == other.Chromosome && Interval.Overlaps(other.Interval);
 
+    /// <summary>
+    /// Computes the number of bases strictly between this region and the given region.
+    /// Returns 0 when the regions overlap or are adjacent on the same chromosome.
+    /// </summary>
+    /// <param name="other">The region to measure against.</param>
+    /// <returns>The number of bases separating the two regions, or null when they are on different chromosomes.</returns>
+    /// <exception cref="GenomicsValidationException">When either region is invalid.</exception>
+    public long? DistanceTo(GenomeRegion other)
+    {
+        if (!IsValid)
+        {
+            throw new GenomicsValidationException("This region must be valid; the default value is not a measurable region.");
+        }
+
+        if (!other.IsValid)
+        {
+            throw new GenomicsValidationException("The region to measure against must be valid; the default value is not a measurable region.", nameof(other));
+        }
+
+        if (Chromosome != other.Chromosome)
+        {
+            return null;
+        }
+
+        return Interval.DistanceTo(other.Interval);
+    }
+
+    /// <summary>
+    /// Computes the shared span of this region and the given region.
+    /// </summary>
+    /// <param name="other">The region to intersect with.</param>
+    /// <returns>The overlap region, or null when they are on different chromosomes or share no base.</returns>
+    /// <exception cref="GenomicsValidationException">When either region is invalid.</exception>
+    public GenomeRegion? Intersect(GenomeRegion other)
+    {
+        if (!IsValid)
+        {
+            throw new GenomicsValidationException("This region must be valid; the default value is not a measurable region.");
+        }
+
+        if (!other.IsValid)
+        {
+            throw new GenomicsValidationException("The region to intersect with must be valid; the default value is not a measurable region.", nameof(other));
+        }
+
+        if (Chromosome != other.Chromosome || Interval.Intersect(other.Interval) is not { } shared)
+        {
+            return null;
+        }
+
+        return new GenomeRegion(Chromosome, shared);
+    }
+
+    /// <summary>
+    /// Computes the smallest region that fully covers this region and the given region,
+    /// merging them when they are on the same chromosome and overlap or are adjacent.
+    /// </summary>
+    /// <param name="other">The region to merge with.</param>
+    /// <returns>The combined region, or null when they are on different chromosomes or separated by at least one base.</returns>
+    /// <exception cref="GenomicsValidationException">When either region is invalid.</exception>
+    public GenomeRegion? Merge(GenomeRegion other)
+    {
+        if (!IsValid)
+        {
+            throw new GenomicsValidationException("This region must be valid; the default value is not a measurable region.");
+        }
+
+        if (!other.IsValid)
+        {
+            throw new GenomicsValidationException("The region to merge with must be valid; the default value is not a measurable region.", nameof(other));
+        }
+
+        if (Chromosome != other.Chromosome || Interval.Merge(other.Interval) is not { } combined)
+        {
+            return null;
+        }
+
+        return new GenomeRegion(Chromosome, combined);
+    }
+
+    /// <summary>
+    /// Removes the given region from this region, producing zero, one or two remaining pieces.
+    /// </summary>
+    /// <param name="other">The region to remove.</param>
+    /// <returns>The leftover pieces, ordered from left to right. Regions on different chromosomes subtract to the original region.</returns>
+    /// <exception cref="GenomicsValidationException">When either region is invalid.</exception>
+    public GenomeRegionSubtraction Subtract(GenomeRegion other)
+    {
+        if (!IsValid)
+        {
+            throw new GenomicsValidationException("This region must be valid; the default value is not a measurable region.");
+        }
+
+        if (!other.IsValid)
+        {
+            throw new GenomicsValidationException("The region to remove must be valid; the default value is not a measurable region.", nameof(other));
+        }
+
+        if (Chromosome != other.Chromosome)
+        {
+            return new GenomeRegionSubtraction(this, null);
+        }
+
+        var subtraction = Interval.Subtract(other.Interval);
+        GenomeRegion? left = subtraction.Left is { } l ? new GenomeRegion(Chromosome, l) : null;
+        GenomeRegion? right = subtraction.Right is { } r ? new GenomeRegion(Chromosome, r) : null;
+        return new GenomeRegionSubtraction(left, right);
+    }
+
     /// <inheritdoc />
     public override string ToString() => $"{Chromosome?.Name}:{Interval}";
 }

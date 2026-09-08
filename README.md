@@ -25,7 +25,7 @@ This repository grew out of a software engineer's ramp-up: joining a genomics pr
 | Path | Purpose |
 |------|---------|
 | [`Course/`](Course/README.md) | The *Genomics for Software Engineers* curriculum + printable `genomics.docx` |
-| `Genomics.Core/` | Domain foundation: 0-based half-open genomic coordinates, chromosomes and contigs, loci and regions, alleles, samples, with validation and the shared `GenomicsException` family every package builds on |
+| `Genomics.Core/` | Domain foundation: 0-based/1-based genomic coordinates, chromosomes and contigs, loci and regions with interval algebra (distance, intersect, merge, subtract), normalized interval/region sets (union, intersect, subtract, complement) and a settled `IntervalTree` overlap index — with validation and the shared `GenomicsException` family every package builds on |
 | `Genomics.Sequences/` | Typed molecular sequences over a compact `Nucleotide` primitive: `DnaSequence`, `RnaSequence`, `ProteinSequence` with strict alphabet validation, reverse complement, transcription, translation via the standard genetic code, and content-based equality |
 | `Genomics.Sequencing/` | The sequencing domain: typed `Read` objects over `DnaSequence` + Phred `QualityScores`, and `ReadPair` groupings: the model FASTQ files load into |
 | `Genomics.IO/` | Streaming, async, cancellable file-format readers and writers. Ships FASTA and FASTQ (plain or gzip, auto-detected); VCF, SAM, and BAM land in the same package |

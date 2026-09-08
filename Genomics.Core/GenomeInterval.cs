@@ -109,6 +109,119 @@ public readonly record struct GenomeInterval : IComparable<GenomeInterval>
     /// <returns>True when the intervals share at least one coordinate.</returns>
     public bool Overlaps(GenomeInterval other) => other.IsValid && _start <= other._end && other._start <= _end;
 
+    /// <summary>
+    /// Computes the number of bases strictly between this interval and the given interval.
+    /// Returns 0 when the intervals overlap or are adjacent (touch at a single coordinate).
+    /// </summary>
+    /// <param name="other">The interval to measure against.</param>
+    /// <returns>The number of bases separating the two intervals.</returns>
+    /// <exception cref="GenomicsValidationException">When either interval is invalid.</exception>
+    public long DistanceTo(GenomeInterval other)
+    {
+        if (!IsValid)
+        {
+            throw new GenomicsValidationException("This interval must be valid; the default value is not a measurable interval.");
+        }
+
+        if (!other.IsValid)
+        {
+            throw new GenomicsValidationException("The interval to measure against must be valid; the default value is not a measurable interval.", nameof(other));
+        }
+
+        if (_end < other._start)
+        {
+            return (long)other._start - _end - 1;
+        }
+
+        if (other._end < _start)
+        {
+            return (long)_start - other._end - 1;
+        }
+
+        return 0;
+    }
+
+    /// <summary>
+    /// Computes the shared span of this interval and the given interval.
+    /// </summary>
+    /// <param name="other">The interval to intersect with.</param>
+    /// <returns>The overlap, or null when the intervals share no base.</returns>
+    /// <exception cref="GenomicsValidationException">When either interval is invalid.</exception>
+    public GenomeInterval? Intersect(GenomeInterval other)
+    {
+        if (!IsValid)
+        {
+            throw new GenomicsValidationException("This interval must be valid; the default value is not a measurable interval.");
+        }
+
+        if (!other.IsValid)
+        {
+            throw new GenomicsValidationException("The interval to intersect with must be valid; the default value is not a measurable interval.", nameof(other));
+        }
+
+        if (!Overlaps(other))
+        {
+            return null;
+        }
+
+        return new GenomeInterval(Math.Max(_start, other._start), Math.Min(_end, other._end));
+    }
+
+    /// <summary>
+    /// Computes the smallest interval that fully covers this interval and the given interval,
+    /// merging them when they overlap or are adjacent (no base separates them).
+    /// </summary>
+    /// <param name="other">The interval to merge with.</param>
+    /// <returns>The combined span, or null when the intervals are separated by at least one base.</returns>
+    /// <exception cref="GenomicsValidationException">When either interval is invalid.</exception>
+    public GenomeInterval? Merge(GenomeInterval other)
+    {
+        if (!IsValid)
+        {
+            throw new GenomicsValidationException("This interval must be valid; the default value is not a measurable interval.");
+        }
+
+        if (!other.IsValid)
+        {
+            throw new GenomicsValidationException("The interval to merge with must be valid; the default value is not a measurable interval.", nameof(other));
+        }
+
+        if ((long)_end + 1 < other._start || (long)other._end + 1 < _start)
+        {
+            return null;
+        }
+
+        return new GenomeInterval(Math.Min(_start, other._start), Math.Max(_end, other._end));
+    }
+
+    /// <summary>
+    /// Removes the given interval from this interval, producing zero, one or two remaining pieces.
+    /// </summary>
+    /// <param name="other">The interval to remove.</param>
+    /// <returns>The leftover pieces, ordered from left to right.</returns>
+    /// <exception cref="GenomicsValidationException">When either interval is invalid.</exception>
+    public GenomeIntervalSubtraction Subtract(GenomeInterval other)
+    {
+        if (!IsValid)
+        {
+            throw new GenomicsValidationException("This interval must be valid; the default value is not a measurable interval.");
+        }
+
+        if (!other.IsValid)
+        {
+            throw new GenomicsValidationException("The interval to remove must be valid; the default value is not a measurable interval.", nameof(other));
+        }
+
+        if (!Overlaps(other))
+        {
+            return new GenomeIntervalSubtraction(this, null);
+        }
+
+        GenomeInterval? left = other._start > _start ? new GenomeInterval(_start, other._start - 1) : null;
+        GenomeInterval? right = other._end < _end ? new GenomeInterval(other._end + 1, _end) : null;
+        return new GenomeIntervalSubtraction(left, right);
+    }
+
     /// <inheritdoc />
     public int CompareTo(GenomeInterval other)
     {
