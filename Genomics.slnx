@@ -5,6 +5,7 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="Genomics.Core/Genomics.Core.csproj" />
-  <Project Path="Genomics.Core.Tests/Genomics.Core.Tests.csproj" />
+  <Project Path="Genomics.Sequences/Genomics.Sequences.csproj" />
+  <Project Path="Genomics.Tests/Genomics.Tests.csproj" />
   <Project Path="Genomics.Benchmarks/Genomics.Benchmarks.csproj" />
 </Solution>

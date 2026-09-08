@@ -1,10 +1,8 @@
-# Genomics — A modern, high-performance, composable genomics foundation for .NET.
+# Genomics — A Modern, High-Performance, Composable Genomics Foundation for .NET
 
 [![CI](https://github.com/teklot/Genomics/actions/workflows/ci.yml/badge.svg)](https://github.com/teklot/Genomics/actions/workflows/ci.yml)
 [![.NET](https://img.shields.io/badge/.NET-netstandard2.0%20%7C%20net10.0-blue)](https://dotnet.microsoft.com/)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
-
-> **Status:** v0.1 — Domain Foundation (in planning)
 
 Genomics is a .NET-native platform for genomic data processing: a strongly typed domain model, streaming parsers for the major sequencing file formats, sequence operations, indexing, algorithms, and composable pipelines — with explicit interop with the established bioinformatics ecosystem (samtools, bcftools, minimap2, BWA, GATK) instead of reinventing it.
 
@@ -28,5 +26,6 @@ This repository grew out of a software engineer's ramp-up: joining a genomics pr
 |------|---------|
 | [`Course/`](Course/README.md) | The *Genomics for Software Engineers* curriculum + printable `genomics.docx` |
 | `Genomics.Core/` | Strongly typed domain primitives — genomic coordinates, loci, regions, sequences, variants (netstandard2.0 + net10.0) |
-| `Genomics.Core.Tests/` | Unit tests |
+| `Genomics.Sequences/` | First-class DNA, RNA, and protein sequences — transcription, translation, reverse complement (netstandard2.0 + net10.0) |
+| `Genomics.Tests/` | Unit tests — one project, folders per namespace (`Core/`, `Sequences/`, …) |
 | `Genomics.Benchmarks/` | BenchmarkDotNet suites (landing as features ship) |

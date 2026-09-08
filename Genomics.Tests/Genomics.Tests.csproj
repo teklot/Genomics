@@ -25,6 +25,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Genomics.Core\Genomics.Core.csproj" />
+    <ProjectReference Include="..\Genomics.Sequences\Genomics.Sequences.csproj" />
   </ItemGroup>
 
 </Project>
