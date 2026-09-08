@@ -25,7 +25,8 @@ This repository grew out of a software engineer's ramp-up: joining a genomics pr
 | Path | Purpose |
 |------|---------|
 | [`Course/`](Course/README.md) | The *Genomics for Software Engineers* curriculum + printable `genomics.docx` |
-| `Genomics.Core/` | Strongly typed domain primitives — genomic coordinates, loci, regions, sequences, variants (netstandard2.0 + net10.0) |
-| `Genomics.Sequences/` | First-class DNA, RNA, and protein sequences — transcription, translation, reverse complement (netstandard2.0 + net10.0) |
-| `Genomics.Tests/` | Unit tests — one project, folders per namespace (`Core/`, `Sequences/`, …) |
-| `Genomics.Benchmarks/` | BenchmarkDotNet suites (landing as features ship) |
+| `Genomics.Core/` | Domain foundation: 0-based half-open genomic coordinates, chromosomes and contigs, loci and regions, alleles, samples — with validation and the shared `GenomicsException` family every package builds on |
+| `Genomics.Sequences/` | Typed molecular sequences over a compact `Nucleotide` primitive: `DnaSequence`, `RnaSequence`, `ProteinSequence` with strict alphabet validation, reverse complement, transcription, translation via the standard genetic code, and content-based equality |
+| `Genomics.IO/` | Streaming, async, cancellable file-format readers and writers. Ships FASTA (plain or gzip, auto-detected); FASTQ, VCF, SAM, and BAM land in the same package |
+| `Genomics.Tests/` | Unit tests — one project, folders per namespace (`Core/`, `Sequences/`, `IO/`, …) |
+| `Genomics.Benchmarks/` | BenchmarkDotNet suites — throughput, allocations, and scaling curves for each foundation layer as features ship |
