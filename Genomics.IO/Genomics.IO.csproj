@@ -4,10 +4,10 @@
     <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <Title>Genomics.IO</Title>
-    <Description>Genomics.IO is the file-format foundation for the Genomics .NET ecosystem. Provides streaming, async, cancellable readers and writers for sequencing file formats (FASTA first, with FASTQ, VCF, SAM, BAM and more in the same package), gzip detection, and format validation.</Description>
+    <Description>Genomics.IO is the file-format foundation for the Genomics .NET ecosystem. Provides streaming, async, cancellable readers and writers for sequencing file formats (FASTA and FASTQ shipped, with VCF, SAM, BAM and more in the same package), gzip detection, and format validation.</Description>
     <PackageId>Genomics.IO</PackageId>
     <PackageTags>Genomics;Bioinformatics;FASTA;FASTQ;VCF;SAM;BAM;IO;Streaming;dotnet-library</PackageTags>
-    <PackageReleaseNotes>File-format foundation: streaming FASTA reader and writer with gzip detection.</PackageReleaseNotes>
+    <PackageReleaseNotes>File-format foundation: streaming FASTA and FASTQ readers and writers with gzip detection.</PackageReleaseNotes>
     <PackageProjectUrl>https://github.com/teklot/Genomics</PackageProjectUrl>
     <RepositoryUrl>https://github.com/teklot/Genomics.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Genomics.Core\Genomics.Core.csproj" />
+    <ProjectReference Include="..\Genomics.Sequencing\Genomics.Sequencing.csproj" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
