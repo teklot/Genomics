@@ -4,10 +4,10 @@
     <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <Title>Genomics.IO</Title>
-    <Description>Genomics.IO is the file-format foundation for the Genomics .NET ecosystem. Provides streaming, async, cancellable readers and writers for sequencing file formats (FASTA, FASTQ, VCF, and SAM shipped, with BAM in the same package), gzip detection, and format validation.</Description>
+    <Description>Genomics.IO is the file-format foundation for the Genomics .NET ecosystem. Provides streaming, async, cancellable readers and writers for sequencing file formats (FASTA, FASTQ, VCF, SAM, and BAM shipped in the same package), gzip and BGZF handling, and format validation.</Description>
     <PackageId>Genomics.IO</PackageId>
-    <PackageTags>Genomics;Bioinformatics;FASTA;FASTQ;VCF;SAM;BAM;IO;Streaming;dotnet-library</PackageTags>
-    <PackageReleaseNotes>File-format foundation: streaming FASTA, FASTQ and SAM readers and writers with gzip detection; VCF variant format readers and writers.</PackageReleaseNotes>
+    <PackageTags>Genomics;Bioinformatics;FASTA;FASTQ;VCF;SAM;BAM;BGZF;IO;Streaming;dotnet-library</PackageTags>
+    <PackageReleaseNotes>File-format foundation: streaming FASTA, FASTQ, SAM, VCF, and BAM readers and writers; gzip detection; BGZF block compression and the binary BAM wire format over the shared SAM record model.</PackageReleaseNotes>
     <PackageProjectUrl>https://github.com/teklot/Genomics</PackageProjectUrl>
     <RepositoryUrl>https://github.com/teklot/Genomics.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
@@ -20,6 +20,20 @@
 
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
+    <PackageReference Include="System.Memory" />
+  </ItemGroup>
+
+  <!--
+    Grants the test project access to internal codec types (BamRecordCodec,
+    BgzfReader, ...) so the binary wire formats are unit-testable without
+    widening the public API surface. Keep in lockstep with Genomics.Tests:
+    renaming that project breaks this contract. A PublicKey= form cannot be
+    used until the assemblies are strong-named; today any project that happens
+    to be named Genomics.Tests can access these internals, so treat all
+    internal members as potentially visible to untrusted consumers.
+  -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Genomics.Tests" />
   </ItemGroup>
 
 </Project>
