@@ -16,6 +16,8 @@ internal sealed class BgzfReader : IDisposable
 {
     private readonly Stream _stream;
     private readonly byte[] _headerBuffer = new byte[BgzfConstants.BlockHeaderSize];
+    private BamVirtualOffset? _pendingSeek;
+    private BamVirtualOffset _currentVirtualOffset;
     private bool _disposed;
 
     /// <summary>
@@ -33,6 +35,29 @@ internal sealed class BgzfReader : IDisposable
     public long Position => _stream.Position;
 
     /// <summary>
+    /// Gets the virtual offset of the first byte not yet consumed by the reader:
+    /// after reading a block this is the start of the following block, and after
+    /// calling <see cref="SeekAsync"/> it is the seek target.
+    /// </summary>
+    public BamVirtualOffset CurrentVirtualOffset => _currentVirtualOffset;
+
+    /// <summary>
+    /// Positions the reader so the next <see cref="ReadNextBlockAsync"/> returns
+    /// the block at <paramref name="virtualOffset"/> with its first
+    /// <see cref="BamVirtualOffset.IntraBlockOffset"/> bytes of payload already consumed.
+    /// </summary>
+    /// <param name="virtualOffset">The virtual offset to seek to.</param>
+    /// <param name="cancellationToken">A cancellation token.</param>
+    public ValueTask SeekAsync(BamVirtualOffset virtualOffset, CancellationToken cancellationToken = default)
+    {
+        ThrowIfDisposed();
+        cancellationToken.ThrowIfCancellationRequested();
+        _pendingSeek = virtualOffset;
+        _currentVirtualOffset = virtualOffset;
+        return default;
+    }
+
+    /// <summary>
     /// Reads the next BGZF block from the stream, decompresses it, and
     /// verifies its CRC-32 checksum. Returns null at end-of-stream.
     /// </summary>
@@ -42,6 +67,14 @@ internal sealed class BgzfReader : IDisposable
     public async ValueTask<BgzfBlock?> ReadNextBlockAsync(CancellationToken cancellationToken = default)
     {
         ThrowIfDisposed();
+
+        BamVirtualOffset? seek = null;
+        if (_pendingSeek is not null)
+        {
+            seek = _pendingSeek;
+            _pendingSeek = null;
+            _stream.Position = seek.Value.BlockStartOffset;
+        }
 
         var blockStart = _stream.Position;
 
@@ -119,6 +152,22 @@ internal sealed class BgzfReader : IDisposable
             throw new GenomicsFormatException($"BGZF CRC-32 mismatch at offset {blockStart}: expected 0x{expectedCrc:X8}, got 0x{actualCrc:X8}.");
         }
 
+        if (seek is not null)
+        {
+            var intraBlockOffset = seek.Value.IntraBlockOffset;
+            if (intraBlockOffset > decompressedSize)
+            {
+                throw new GenomicsFormatException($"Seek to intra-block offset {intraBlockOffset} exceeds block payload size {decompressedSize} at offset {blockStart}.");
+            }
+
+            if (intraBlockOffset > 0)
+            {
+                Array.Copy(decompressedData, intraBlockOffset, decompressedData, 0, decompressedSize - intraBlockOffset);
+                decompressedSize -= intraBlockOffset;
+            }
+        }
+
+        _currentVirtualOffset = new BamVirtualOffset(_stream.Position, 0);
         return new BgzfBlock(blockStart, compressedData, decompressedData, decompressedSize);
     }
 

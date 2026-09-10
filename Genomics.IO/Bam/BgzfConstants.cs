@@ -20,6 +20,9 @@ internal static class BgzfConstants
     /// <summary>The maximum decompressed size of a single BGZF block (64 KiB).</summary>
     public const int MaxBlockSize = 1 << 16;
 
+    /// <summary>The maximum intra-block offset addressable by a virtual offset (65535).</summary>
+    public const int MaxIntraBlockOffset = 0xFFFF;
+
     /// <summary>The BGZF subfield identifiers: SI1='B', SI2='C'.</summary>
     public const byte SubfieldId1 = 0x42;
 

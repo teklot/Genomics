@@ -367,35 +367,90 @@ internal static class BamEncoding
     }
 
     /// <summary>
-    /// Computes the BAM bin for a given 0-based start and 1-based end coordinate.
+    /// Computes the BAM bin for a zero-based half-open region [start, end).
+    /// Mirrors the <c>reg2bin</c> reference implementation from the SAM specification,
+    /// whose layer offsets are `((1 &lt;&lt; 15) - 1) / 7 = 4681`, `((1 &lt;&lt; 12) - 1) / 7 = 585`,
+    /// `((1 &lt;&lt; 9) - 1) / 7 = 73`, `((1 &lt;&lt; 6) - 1) / 7 = 9` and `((1 &lt;&lt; 3) - 1) / 7 = 1`.
     /// </summary>
     public static int Reg2Bin(int start, int end)
     {
         end--;
-        var startBin = start >> 14;
-        var endBin = end >> 14;
-        if (startBin == endBin)
+        if (start >> 14 == end >> 14)
         {
-            return (1 << 15) - 1 + startBin;
+            return 4681 + (start >> 14);
         }
 
-        var startOff = start >> 17;
-        var endOff = end >> 17;
-        if (startOff == endOff)
+        if (start >> 17 == end >> 17)
         {
-            return (1 << 12) - 1 + startOff;
+            return 585 + (start >> 17);
         }
 
-        startBin >>= 3;
-        endBin >>= 3;
-        if (startBin == endBin)
+        if (start >> 20 == end >> 20)
         {
-            return (1 << 9) - 1 + startBin;
+            return 73 + (start >> 20);
         }
 
-        startBin >>= 3;
-        endBin >>= 3;
-        return startBin;
+        if (start >> 23 == end >> 23)
+        {
+            return 9 + (start >> 23);
+        }
+
+        if (start >> 26 == end >> 26)
+        {
+            return 1 + (start >> 26);
+        }
+
+        return 0;
+    }
+
+    /// <summary>
+    /// Computes the list of bins that may overlap a zero-based half-open region
+    /// [start, end), including bin 0. Mirrors the <c>reg2bins</c> reference
+    /// implementation from the SAM specification.
+    /// </summary>
+    /// <param name="start">The zero-based region start.</param>
+    /// <param name="end">The zero-based exclusive region end.</param>
+    /// <returns>The candidate bins in ascending order, always including 0.</returns>
+    public static int[] Reg2Bins(int start, int end)
+    {
+        var result = new List<int> { 0 };
+        if (start < 0)
+        {
+            start = 0;
+        }
+
+        if (end <= start)
+        {
+            end = start + 1;
+        }
+
+        end--;
+        for (var k = 1 + (start >> 26); k <= 1 + (end >> 26); k++)
+        {
+            result.Add(k);
+        }
+
+        for (var k = 9 + (start >> 23); k <= 9 + (end >> 23); k++)
+        {
+            result.Add(k);
+        }
+
+        for (var k = 73 + (start >> 20); k <= 73 + (end >> 20); k++)
+        {
+            result.Add(k);
+        }
+
+        for (var k = 585 + (start >> 17); k <= 585 + (end >> 17); k++)
+        {
+            result.Add(k);
+        }
+
+        for (var k = 4681 + (start >> 14); k <= 4681 + (end >> 14); k++)
+        {
+            result.Add(k);
+        }
+
+        return result.ToArray();
     }
 
     private static int IndexOf(ReadOnlySpan<byte> data, int start, byte value)

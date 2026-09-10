@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using Genomics.IO.Bam;
 using Genomics.IO.Sam;
+using Genomics.Sequencing;
 using Xunit;
 
 public class BamWriterTests
@@ -49,5 +51,63 @@ public class BamWriterTests
         Assert.Equal(0x41, block.Value.DecompressedData[1]);
         Assert.Equal(0x4D, block.Value.DecompressedData[2]);
         Assert.Equal(0x01, block.Value.DecompressedData[3]);
+    }
+
+    [Fact]
+    public async Task WritesManySmallRecordsIntoFewBlocks()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var header = await BamTestData.CreateStandardBamHeaderAsync(ct);
+        const int recordCount = 1000;
+        var records = new List<SamRecord>(recordCount);
+        for (var i = 0; i < recordCount; i++)
+        {
+            records.Add(CreateRecord($"READ{i:D4}", pos: 1000 + i));
+        }
+
+        using var stream = new MemoryStream();
+        await BamWriter.WriteAsync(stream, header, records, ct);
+
+        var blockCount = 0;
+        stream.Position = 0;
+        using (var bgzfReader = new BgzfReader(stream))
+        {
+            while ((await bgzfReader.ReadNextBlockAsync(ct)) is { } block)
+            {
+                blockCount++;
+            }
+        }
+
+        Assert.True(blockCount < recordCount / 10, $"Expected few blocks for {recordCount} records, got {blockCount}.");
+
+        stream.Position = 0;
+        var qNames = new List<string>();
+        await foreach (var record in BamReader.ReadAsync(stream, ct))
+        {
+            qNames.Add(record.QName);
+        }
+
+        Assert.Equal(recordCount, qNames.Count);
+        for (var i = 0; i < recordCount; i++)
+        {
+            Assert.Equal(records[i].QName, qNames[i]);
+        }
+    }
+
+    private static SamRecord CreateRecord(string qName, int pos)
+    {
+        return new SamRecord(
+            qName,
+            SamFlag.None,
+            "chr1",
+            pos,
+            60,
+            Cigar.Parse("10M"),
+            "*",
+            0,
+            0,
+            SamTestData.Sequence10,
+            new QualityScores(SamTestData.Quality10),
+            Array.Empty<SamTag>());
     }
 }

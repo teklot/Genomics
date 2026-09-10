@@ -105,10 +105,20 @@ public class BamRecordCodecTests
         }
     }
 
-    [Fact]
-    public void Reg2BinReturnsCorrectBins()
+    [Theory]
+    [InlineData(0, 1, 4681)]
+    [InlineData(0, 100, 4681)]
+    [InlineData(100000, 101000, 4687)]
+    [InlineData(16384, 16385, 4682)]
+    [InlineData(0, 500000, 73)]
+    [InlineData(140000, 200000, 586)]
+    [InlineData(0, 5000000, 9)]
+    [InlineData(0, 50000000, 1)]
+    [InlineData(1 << 26, (1 << 26) + 1, 8777)]
+    [InlineData(0, 1 << 27, 0)]
+    public void Reg2BinMatchesSpecVectors(int start, int end, int expected)
     {
-        var bin = BamEncoding.Reg2Bin(0, 100);
-        Assert.True(bin >= 0);
+        var bin = BamEncoding.Reg2Bin(start, end);
+        Assert.Equal(expected, bin);
     }
 }

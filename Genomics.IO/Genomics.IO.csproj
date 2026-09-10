@@ -7,7 +7,7 @@
     <Description>Genomics.IO is the file-format foundation for the Genomics .NET ecosystem. Provides streaming, async, cancellable readers and writers for sequencing file formats (FASTA, FASTQ, VCF, SAM, and BAM shipped in the same package), gzip and BGZF handling, and format validation.</Description>
     <PackageId>Genomics.IO</PackageId>
     <PackageTags>Genomics;Bioinformatics;FASTA;FASTQ;VCF;SAM;BAM;BGZF;IO;Streaming;dotnet-library</PackageTags>
-    <PackageReleaseNotes>File-format foundation: streaming FASTA, FASTQ, SAM, VCF, and BAM readers and writers; gzip detection; BGZF block compression and the binary BAM wire format over the shared SAM record model.</PackageReleaseNotes>
+    <PackageReleaseNotes>File-format foundation: streaming FASTA, FASTQ, SAM, VCF, and BAM readers and writers; gzip detection; BGZF block compression; the binary BAM wire format over the shared SAM record model; BAI index construction, serialization, and .bai sidecar I/O; virtual-offset random access and indexed region queries over compressed BAM.</PackageReleaseNotes>
     <PackageProjectUrl>https://github.com/teklot/Genomics</PackageProjectUrl>
     <RepositoryUrl>https://github.com/teklot/Genomics.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>

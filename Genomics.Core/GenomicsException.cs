@@ -56,3 +56,25 @@ public class GenomicsValidationException : GenomicsException
     {
     }
 }
+
+/// <summary>
+/// Raised when an index (for example a BAM .bai index) is missing, malformed, or
+/// inconsistent with its data file.
+/// </summary>
+public class GenomicsIndexException : GenomicsException
+{
+    /// <summary>Initializes a new instance of the <see cref="GenomicsIndexException"/> class with a message.</summary>
+    /// <param name="message">The message that describes the error.</param>
+    public GenomicsIndexException(string message)
+        : base(message)
+    {
+    }
+
+    /// <summary>Initializes a new instance of the <see cref="GenomicsIndexException"/> class with a message and inner exception.</summary>
+    /// <param name="message">The message that describes the error.</param>
+    /// <param name="innerException">The exception that caused this exception.</param>
+    public GenomicsIndexException(string message, Exception innerException)
+        : base(message, innerException)
+    {
+    }
+}

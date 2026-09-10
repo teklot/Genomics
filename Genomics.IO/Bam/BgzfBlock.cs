@@ -6,7 +6,7 @@ namespace Genomics.IO.Bam;
 /// A single decompressed BGZF block: its physical position in the file,
 /// the raw compressed bytes, and the decompressed payload.
 /// </summary>
-public readonly record struct BgzfBlock
+internal readonly record struct BgzfBlock
 {
     /// <summary>
     /// Initializes a new <see cref="BgzfBlock"/>.

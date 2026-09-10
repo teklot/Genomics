@@ -181,8 +181,8 @@ internal static class BamRecordCodec
         result[p] = (byte)record.MapQ;
         p++;
 
-        var endPos = record.Pos > 0 && record.Cigar is not null ? record.Pos + record.ReferenceLength - 1 : record.Pos;
-        var bin = endPos > record.Pos ? BamEncoding.Reg2Bin(record.Pos - 1, endPos) : 0;
+        var refLen = record.Cigar?.ReferenceLength ?? 0;
+        var bin = record.Pos > 0 ? BamEncoding.Reg2Bin(record.Pos - 1, record.Pos - 1 + Math.Max(1, refLen)) : 0;
         BinaryPrimitives.WriteUInt16LittleEndian(result.AsSpan(p), (ushort)bin);
         p += 2;
 

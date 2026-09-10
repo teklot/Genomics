@@ -14,6 +14,52 @@ namespace Genomics.IO.Bam;
 public static class BamWriter
 {
     /// <summary>
+    /// Buffers encoded records into BGZF blocks of up to the maximum block
+    /// payload, so that many small records share one compressed block instead
+    /// of each occupying its own block.
+    /// </summary>
+    private sealed class RecordBlockWriter
+    {
+        private const int MaxPayload = BgzfConstants.MaxBlockSize;
+
+        private readonly BgzfWriter _bgzf;
+        private readonly byte[] _buffer = new byte[MaxPayload];
+        private int _length;
+
+        public RecordBlockWriter(BgzfWriter bgzf)
+        {
+            _bgzf = bgzf;
+        }
+
+        public async ValueTask WriteAsync(byte[] encoded, CancellationToken cancellationToken)
+        {
+            if (_length != 0 && _length + encoded.Length > MaxPayload)
+            {
+                await FlushAsync(cancellationToken).ConfigureAwait(false);
+            }
+
+            if (encoded.Length > MaxPayload)
+            {
+                await _bgzf.WriteBlockAsync(encoded, 0, encoded.Length, cancellationToken).ConfigureAwait(false);
+                return;
+            }
+
+            Array.Copy(encoded, 0, _buffer, _length, encoded.Length);
+            _length += encoded.Length;
+        }
+
+        public async ValueTask FlushAsync(CancellationToken cancellationToken)
+        {
+            if (_length == 0)
+            {
+                return;
+            }
+
+            await _bgzf.WriteBlockAsync(_buffer, 0, _length, cancellationToken).ConfigureAwait(false);
+            _length = 0;
+        }
+    }
+    /// <summary>
     /// Writes just the BAM header block to the given stream.
     /// </summary>
     /// <param name="stream">The stream to write. The caller remains responsible for disposing it.</param>
@@ -69,13 +115,15 @@ public static class BamWriter
         var headerBytes = BamHeaderCodec.Encode(header.SamHeader, header.Sequences);
         await bgzfWriter.WriteBlockAsync(headerBytes, 0, headerBytes.Length, cancellationToken).ConfigureAwait(false);
 
+        var blockWriter = new RecordBlockWriter(bgzfWriter);
         foreach (var record in records)
         {
             cancellationToken.ThrowIfCancellationRequested();
             var encoded = BamRecordCodec.Encode(record, refMap);
-            await bgzfWriter.WriteBlockAsync(encoded, 0, encoded.Length, cancellationToken).ConfigureAwait(false);
+            await blockWriter.WriteAsync(encoded, cancellationToken).ConfigureAwait(false);
         }
 
+        await blockWriter.FlushAsync(cancellationToken).ConfigureAwait(false);
         await bgzfWriter.FinalizeAsync(cancellationToken).ConfigureAwait(false);
     }
 
@@ -110,12 +158,14 @@ public static class BamWriter
         var headerBytes = BamHeaderCodec.Encode(header.SamHeader, header.Sequences);
         await bgzfWriter.WriteBlockAsync(headerBytes, 0, headerBytes.Length, cancellationToken).ConfigureAwait(false);
 
+        var blockWriter = new RecordBlockWriter(bgzfWriter);
         await foreach (var record in records.WithCancellation(cancellationToken).ConfigureAwait(false))
         {
             var encoded = BamRecordCodec.Encode(record, refMap);
-            await bgzfWriter.WriteBlockAsync(encoded, 0, encoded.Length, cancellationToken).ConfigureAwait(false);
+            await blockWriter.WriteAsync(encoded, cancellationToken).ConfigureAwait(false);
         }
 
+        await blockWriter.FlushAsync(cancellationToken).ConfigureAwait(false);
         await bgzfWriter.FinalizeAsync(cancellationToken).ConfigureAwait(false);
     }
 
