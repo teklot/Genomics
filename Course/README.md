@@ -222,4 +222,4 @@ pandoc README.md 01-dna.md 02-rna.md 03-genes-chromosomes.md 04-central-dogma.md
 
 ## License
 
-This course is distributed under the same [MIT license](../LICENSE) as the repository.
+This course is distributed under the [MIT license](LICENSE), independent of the platform's [Apache-2.0 license](../LICENSE).

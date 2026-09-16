@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
+using System.IO.Compression;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -197,5 +200,80 @@ public class FastaReaderTests
         var stream = FastaTestData.ToStream(">a\nACGT\n");
         await FastaTestData.ReadAllAsync(stream, TestContext.Current.CancellationToken);
         Assert.True(stream.CanRead);
+    }
+
+    [Fact]
+    public void OpenAsync_NullPathThrows() =>
+        Assert.Throws<ArgumentNullException>(() => FastaReader.OpenAsync(null!, TestContext.Current.CancellationToken));
+
+    [Fact]
+    public async Task OpenAsync_MissingFileThrows()
+    {
+        var path = NewTempFastaPath("missing");
+        await Assert.ThrowsAsync<FileNotFoundException>(async () =>
+        {
+            await foreach (var _ in FastaReader.OpenAsync(path, TestContext.Current.CancellationToken))
+            {
+            }
+        });
+    }
+
+    [Fact]
+    public async Task OpenAsync_ReadsPlainFile()
+    {
+        var path = NewTempFastaPath("plain");
+        try
+        {
+            await File.WriteAllTextAsync(path, ">chr1\nACGT\nTTGC\n", TestContext.Current.CancellationToken);
+
+            var records = await ReadFileAsync(path, TestContext.Current.CancellationToken);
+            var record = Assert.Single(records);
+            Assert.Equal("chr1", record.Header.Id);
+            Assert.Equal("ACGTTTGC", record.Sequence);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public async Task OpenAsync_ReadsGzipFile()
+    {
+        var path = NewTempFastaPath("gzip") + ".gz";
+        try
+        {
+            using (var file = File.Create(path))
+            using (var gzip = new GZipStream(file, CompressionMode.Compress, leaveOpen: true))
+            {
+                var bytes = Encoding.UTF8.GetBytes(">chrM\nGATCACAGGTCTATCACCCTATTAACCACTCACGGGAGCTCTCCATGCAT\n");
+                gzip.Write(bytes, 0, bytes.Length);
+            }
+
+            var records = await ReadFileAsync(path, TestContext.Current.CancellationToken);
+            Assert.Equal("chrM", Assert.Single(records).Header.Id);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    private static string NewTempFastaPath(string prefix)
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "Genomics.Tests");
+        Directory.CreateDirectory(directory);
+        return Path.Combine(directory, prefix + "-" + Guid.NewGuid().ToString("N") + ".fa");
+    }
+
+    private static async Task<List<FastaRecord>> ReadFileAsync(string path, CancellationToken cancellationToken)
+    {
+        var records = new List<FastaRecord>();
+        await foreach (var record in FastaReader.OpenAsync(path, cancellationToken))
+        {
+            records.Add(record);
+        }
+
+        return records;
     }
 }

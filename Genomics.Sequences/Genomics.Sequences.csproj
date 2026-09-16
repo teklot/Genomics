@@ -6,6 +6,8 @@
     <Title>Genomics.Sequences</Title>
     <Description>Genomics.Sequences is the sequence foundation for the Genomics .NET ecosystem. Provides first-class DNA, RNA, and protein sequences over a compact nucleotide representation, with transcription, translation, reverse complement, slicing, and search operations.</Description>
     <PackageId>Genomics.Sequences</PackageId>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageTags>Genomics;Bioinformatics;DNA;RNA;Protein;Sequence;Translation;Transcription;dotnet-library</PackageTags>
     <PackageReleaseNotes>Sequence foundation: DNA, RNA, and protein sequences with transcription, translation, and reverse complement.</PackageReleaseNotes>
     <PackageProjectUrl>https://github.com/teklot/Genomics</PackageProjectUrl>

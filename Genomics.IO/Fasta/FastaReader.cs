@@ -4,6 +4,7 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using Genomics;
 
 namespace Genomics.IO.Fasta;
@@ -33,6 +34,36 @@ public static class FastaReader
         }
 
         return ReadCore(stream, cancellationToken);
+    }
+
+    /// <summary>
+    /// Reads FASTA records from the file at the given path as an asynchronous
+    /// sequence. The file is opened with sequential-read hints and disposed
+    /// when enumeration completes or the returned enumerable is abandoned.
+    /// </summary>
+    /// <param name="path">The path of the FASTA file, plain or gzip-compressed.</param>
+    /// <param name="cancellationToken">A token to observe while opening and reading.</param>
+    /// <returns>An asynchronous enumerable of the records in file order.</returns>
+    /// <exception cref="ArgumentNullException">When <paramref name="path"/> is null.</exception>
+    /// <exception cref="FileNotFoundException">When the file at <paramref name="path"/> does not exist.</exception>
+    /// <exception cref="GenomicsFormatException">When the file is malformed: no header at the start, an empty header id, or control characters.</exception>
+    public static IAsyncEnumerable<FastaRecord> OpenAsync(string path, CancellationToken cancellationToken = default)
+    {
+        if (path is null)
+        {
+            throw new ArgumentNullException(nameof(path));
+        }
+
+        return OpenCore(path, cancellationToken);
+    }
+
+    private static async IAsyncEnumerable<FastaRecord> OpenCore(string path, [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 16, FileOptions.SequentialScan);
+        await foreach (var record in ReadAsync(stream, cancellationToken).ConfigureAwait(false))
+        {
+            yield return record;
+        }
     }
 
     private static async IAsyncEnumerable<FastaRecord> ReadCore(Stream stream, [EnumeratorCancellation] CancellationToken cancellationToken)

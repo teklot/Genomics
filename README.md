@@ -1,16 +1,17 @@
 # Genomics — A Modern, High-Performance, Composable Genomics Foundation for .NET
 
 [![CI](https://github.com/teklot/Genomics/actions/workflows/ci.yml/badge.svg)](https://github.com/teklot/Genomics/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/teklot/Genomics)
 [![.NET](https://img.shields.io/badge/.NET-netstandard2.0%20%7C%20net10.0-blue)](https://dotnet.microsoft.com/)
-[![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE) [![Course: MIT](https://img.shields.io/badge/Course-MIT-yellow.svg)](Course/LICENSE)
+
+> **This repository serves two purposes:** the original **[Genomics for Software Engineers](Course/README.md)** course in [`Course/`](Course/), and the Genomics .NET platform it grew into. **Course returners → [start here](Course/README.md).**
 
 Genomics is a .NET-native platform for genomic data processing: a strongly typed domain model, streaming parsers for the major sequencing file formats, sequence operations, indexing, algorithms, and composable pipelines: explicit interop with the established bioinformatics ecosystem (samtools, bcftools, minimap2, BWA, GATK) instead of reinventing it.
 
 For .NET engineers, genomic data should feel like a first-class domain, not something you must always hand off to Python, Java, or C++ pipelines. That is what this platform is for.
 
----
-
-## For Engineers Learning Genomics: Start with the Course
+## The Course — the Original Content of This Repo
 
 If you came here for the **[Genomics for Software Engineers](Course/README.md)** curriculum, it lives on in **[`Course/`](Course/)**: the 12-week, hands-on crash course that teaches minimum-viable biology and maximum practical bioinformatics through software analogies, with a printable single-document version (`genomics.docx`).
 
@@ -25,9 +26,14 @@ This repository grew out of a software engineer's ramp-up: joining a genomics pr
 | Path | Purpose |
 |------|---------|
 | [`Course/`](Course/README.md) | The *Genomics for Software Engineers* curriculum + printable `genomics.docx` |
+| [`docs/guides/`](docs/guides/) | Step-by-step guides: [quick start](docs/guides/quick-start.md), then each file format ([FASTQ](docs/guides/fastq.md), [SAM](docs/guides/sam.md), [BAM](docs/guides/bam.md), [BAM indexes](docs/guides/bam-index.md), [VCF](docs/guides/vcf.md)) |
 | `Genomics.Core/` | Domain foundation: 0-based/1-based genomic coordinates, chromosomes and contigs, loci and regions with interval algebra (distance, intersect, merge, subtract), normalized interval/region sets (union, intersect, subtract, complement) and a settled `IntervalTree` overlap index — with validation and the shared `GenomicsException` family every package builds on |
 | `Genomics.Sequences/` | Typed molecular sequences over a compact `Nucleotide` primitive: `DnaSequence`, `RnaSequence`, `ProteinSequence` with strict alphabet validation, reverse complement, transcription, translation via the standard genetic code, and content-based equality |
 | `Genomics.Sequencing/` | The sequencing domain: typed `Read` objects over `DnaSequence` + Phred `QualityScores`, and `ReadPair` groupings: the model FASTQ files load into |
 | `Genomics.IO/` | Streaming, async, cancellable file-format readers and writers: FASTA, FASTQ (plain or gzip, auto-detected), VCF (headers, typed INFO/FORMAT, genotypes, gzip input), SAM (typed CIGAR/flags/tags, `Alignment`, gzip input), and BAM (BGZF block I/O, the binary header and record codecs, SAM⇄BAM round trips, BAI index build/`.bai` sidecar I/O, virtual-offset random access, and indexed region queries) |
 | `Genomics.Tests/` | Unit tests: one project, folders per namespace (`Core/`, `Sequences/`, `IO/`, …) |
 | `Genomics.Benchmarks/` | BenchmarkDotNet suites: throughput, allocations, and scaling curves for each foundation layer as features ship |
+
+## License
+
+The platform — all code, tests, benchmarks, and project documentation — is licensed under **[Apache-2.0](LICENSE)**. The course materials in [`Course/`](Course/) are licensed under **[MIT](Course/LICENSE)**.

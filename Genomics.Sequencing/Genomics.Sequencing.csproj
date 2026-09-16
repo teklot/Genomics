@@ -6,6 +6,8 @@
     <Title>Genomics.Sequencing</Title>
     <Description>Genomics.Sequencing is the sequencing domain for the Genomics .NET ecosystem. Provides typed reads with Phred quality scores and paired-read groupings, building on the sequence and core primitives.</Description>
     <PackageId>Genomics.Sequencing</PackageId>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageTags>Genomics;Bioinformatics;Sequencing;Reads;FASTQ;Phred;Quality;dotnet-library</PackageTags>
     <PackageReleaseNotes>Sequencing domain: typed reads with Phred quality scores and paired-read groupings.</PackageReleaseNotes>
     <PackageProjectUrl>https://github.com/teklot/Genomics</PackageProjectUrl>
