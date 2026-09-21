@@ -1,7 +1,7 @@
 # Genomics — A Modern, High-Performance, Composable Genomics Foundation for .NET
 
 [![CI](https://github.com/teklot/Genomics/actions/workflows/ci.yml/badge.svg)](https://github.com/teklot/Genomics/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/teklot/Genomics)
+[![NuGet Version](https://img.shields.io/nuget/v/Genomics.Core)](https://www.nuget.org/packages/Genomics.Core)
 [![.NET](https://img.shields.io/badge/.NET-netstandard2.0%20%7C%20net10.0-blue)](https://dotnet.microsoft.com/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE) [![Course: MIT](https://img.shields.io/badge/Course-MIT-yellow.svg)](Course/LICENSE)
 

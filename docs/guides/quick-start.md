@@ -10,12 +10,12 @@ The platform is four packages; all format readers live in `Genomics.IO`.
 | Package | Contents |
 |---------|----------|
 | `Genomics.Core` | Coordinates, chromosomes, contigs, intervals, `IntervalTree`, the shared `GenomicsException` |
-| `Genomics.Sequences` | `DnaSequence`, `RnaSequence`, `ProteinSequence`, reverse complement, transcription, translation |
+| `Genomics.Sequences` | `DnaSequence`, `RnaSequence`, `ProteinSequence`, reverse complement, transcription, translation, and the sequence algorithms |
 | `Genomics.Sequencing` | The in-memory read model: `Read`, `ReadPair`, Phred `QualityScores` |
 | `Genomics.IO` | FASTA, FASTQ, VCF, SAM, BAM readers/writers and BAI indexing |
 
 ```xml
-<PackageReference Include="Genomics.IO" Version="1.0.0" />
+<PackageReference Include="Genomics.IO" Version="1.1.0" />
 ```
 
 `Genomics.IO` pulls in the other packages, so for file work that single
@@ -133,3 +133,4 @@ Coordinates are 1-based inclusive. See [Building an index](bam-index.md) for
 | BAM | [Working with BAM](bam.md) — BGZF, binary codecs, round trips |
 | BAI | [Building an index](bam-index.md) — build, `.bai` sidecars, region queries |
 | VCF | [Working with VCF](vcf.md) — header, INFO/FORMAT, genotypes, writing |
+| Sequences | [Sequence algorithms](sequence-algorithms.md) — GC content, distances, k-mers, motif search |
