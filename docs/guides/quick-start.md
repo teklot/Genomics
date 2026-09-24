@@ -134,3 +134,16 @@ Coordinates are 1-based inclusive. See [Building an index](bam-index.md) for
 | BAI | [Building an index](bam-index.md) — build, `.bai` sidecars, region queries |
 | VCF | [Working with VCF](vcf.md) — header, INFO/FORMAT, genotypes, writing |
 | Sequences | [Sequence algorithms](sequence-algorithms.md) — GC content, distances, k-mers, motif search |
+
+## 8. Run the whole thing first (optional)
+
+If you would rather see everything at once before writing code, the
+`Genomics.Console` app runs every step above against synthetic data it
+generates itself:
+
+```console
+dotnet run --project Genomics.Console
+```
+
+See [the hands-on tour](genomics-console.md) for the scenario list and
+options.
