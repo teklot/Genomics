@@ -6,6 +6,7 @@ internal static class ScenarioRegistry
     {
         new CoordinatesScenario(),
         new AlgorithmsScenario(),
+        new AlignScenario(),
         new FastaScenario(),
         new FastqScenario(),
         new VcfScenario(),

@@ -4,12 +4,12 @@
     <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <Title>Genomics.Sequences</Title>
-    <Description>Genomics.Sequences is the sequence foundation for the Genomics .NET ecosystem. Provides first-class DNA, RNA, and protein sequences over a compact nucleotide representation, with transcription, translation, reverse complement, slicing, and search operations, plus sequence algorithms: GC content, Hamming and Levenshtein distances, packed k-mers with composition, and exact motif search.</Description>
+    <Description>Genomics.Sequences is the sequence foundation for the Genomics .NET ecosystem. Provides first-class DNA, RNA, and protein sequences over a compact nucleotide representation, with transcription, translation, reverse complement, slicing, and search operations, plus sequence algorithms: GC content, Hamming and Levenshtein distances, packed k-mers with composition, exact motif search, and pairwise alignment (global, local, and seeded, with affine gaps and CIGAR output).</Description>
     <PackageId>Genomics.Sequences</PackageId>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageTags>Genomics;Bioinformatics;DNA;RNA;Protein;Sequence;Translation;Transcription;dotnet-library</PackageTags>
-    <PackageReleaseNotes>Sequence algorithms: GC content, Hamming and Levenshtein distances, 2-bit packed k-mers with reverse complement, canonical form, and composition, plus exact motif search, on top of the DNA, RNA, and protein sequence foundation with transcription, translation, reverse complement, slicing, and search.</PackageReleaseNotes>
+    <PackageReleaseNotes>Pairwise alignment: optimal global (Needleman-Wunsch), optimal local (Smith-Waterman), and seeded local alignment with affine gap penalties, full traceback, CIGAR output, and gapped alignment strings, alongside the v1.1 sequence algorithms (GC content, Hamming and Levenshtein distances, 2-bit packed k-mers, and exact motif search) on the DNA, RNA, and protein sequence foundation.</PackageReleaseNotes>
     <PackageProjectUrl>https://github.com/teklot/Genomics</PackageProjectUrl>
     <RepositoryUrl>https://github.com/teklot/Genomics.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>

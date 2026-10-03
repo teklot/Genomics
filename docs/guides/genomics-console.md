@@ -29,6 +29,7 @@ dotnet run --project Genomics.Console -- fastq
 |---------|----------------------|
 | `coordinates` | 1-based/0-based positions, intervals, regions, interval algebra |
 | `algorithms` | GC content, Hamming/Levenshtein distance, packed k-mers, motif search |
+| `align` | Global, local, and seeded alignment with affine gaps and CIGAR output |
 | `fasta` | Streaming FASTA records and a lossless write/read round trip |
 | `fastq` | Strict FASTQ parsing, transparent gzip, typed `Read` and Phred qualities |
 | `vcf` | Typed headers, INFO/FORMAT, per-sample genotypes, write-back |

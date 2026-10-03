@@ -10,12 +10,12 @@ The platform is four packages; all format readers live in `Genomics.IO`.
 | Package | Contents |
 |---------|----------|
 | `Genomics.Core` | Coordinates, chromosomes, contigs, intervals, `IntervalTree`, the shared `GenomicsException` |
-| `Genomics.Sequences` | `DnaSequence`, `RnaSequence`, `ProteinSequence`, reverse complement, transcription, translation, and the sequence algorithms |
+| `Genomics.Sequences` | `DnaSequence`, `RnaSequence`, `ProteinSequence`, reverse complement, transcription, translation, the sequence algorithms, and pairwise alignment |
 | `Genomics.Sequencing` | The in-memory read model: `Read`, `ReadPair`, Phred `QualityScores` |
 | `Genomics.IO` | FASTA, FASTQ, VCF, SAM, BAM readers/writers and BAI indexing |
 
 ```xml
-<PackageReference Include="Genomics.IO" Version="1.1.0" />
+<PackageReference Include="Genomics.IO" Version="1.2.0" />
 ```
 
 `Genomics.IO` pulls in the other packages, so for file work that single
@@ -134,6 +134,7 @@ Coordinates are 1-based inclusive. See [Building an index](bam-index.md) for
 | BAI | [Building an index](bam-index.md) — build, `.bai` sidecars, region queries |
 | VCF | [Working with VCF](vcf.md) — header, INFO/FORMAT, genotypes, writing |
 | Sequences | [Sequence algorithms](sequence-algorithms.md) — GC content, distances, k-mers, motif search |
+| Alignment | [Pairwise alignment](pairwise-alignment.md) — global, local, and seeded alignment, affine gaps |
 
 ## 8. Run the whole thing first (optional)
 
