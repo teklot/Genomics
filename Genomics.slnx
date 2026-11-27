@@ -9,6 +9,7 @@
   <Project Path="Genomics.Sequences/Genomics.Sequences.csproj" />
   <Project Path="Genomics.Sequencing/Genomics.Sequencing.csproj" />
   <Project Path="Genomics.IO/Genomics.IO.csproj" />
+  <Project Path="Genomics.Pipeline/Genomics.Pipeline.csproj" />
   <Project Path="Genomics.Console/Genomics.Console.csproj" />
   <Project Path="Genomics.Tests/Genomics.Tests.csproj" />
   <Project Path="Genomics.Benchmarks/Genomics.Benchmarks.csproj" />

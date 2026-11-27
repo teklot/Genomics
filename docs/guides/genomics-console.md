@@ -1,8 +1,8 @@
 # Hands-on tour: `Genomics.Console`
 
 `Genomics.Console` is a self-contained executable that walks through the whole
-platform — coordinates, sequence algorithms, and every file format — using
-data it generates itself. Nothing to configure, nothing to download, no
+platform — coordinates, sequence algorithms, alignment, pipelines, and every
+file format — using data it generates itself. Nothing to configure, nothing to download, no
 external files to keep in sync with a future API: it is the fastest way to see
 the packages work end to end, and it doubles as a regression harness for the
 library.
@@ -30,6 +30,7 @@ dotnet run --project Genomics.Console -- fastq
 | `coordinates` | 1-based/0-based positions, intervals, regions, interval algebra |
 | `algorithms` | GC content, Hamming/Levenshtein distance, packed k-mers, motif search |
 | `align` | Global, local, and seeded alignment with affine gaps and CIGAR output |
+| `pipeline` | Typed streaming stages with bounded concurrency, progress, and FASTQ filtering |
 | `fasta` | Streaming FASTA records and a lossless write/read round trip |
 | `fastq` | Strict FASTQ parsing, transparent gzip, typed `Read` and Phred qualities |
 | `vcf` | Typed headers, INFO/FORMAT, per-sample genotypes, write-back |
@@ -63,6 +64,7 @@ Every run builds a fresh, tiny reference in a temporary directory:
 | `reference.fa` | Two synthetic chromosomes, `chr1` (1000 bp) and `chr2` (500 bp) |
 | `reads.fastq` | 24 reads of 40 bp with Phred qualities |
 | `reads.fastq.gz` | The same reads, gzip-compressed, to exercise auto-detection |
+| `kept.fastq` | The subset of reads written by the `pipeline` scenario's sink stage |
 | `variants.vcf` | Four single-base substitutions on `chr1` with two samples |
 | `alignments.sam` | Four coordinate-sorted alignments across `chr1` and `chr2` |
 | `alignments.bam` | The SAM file re-encoded as BAM |
@@ -112,7 +114,8 @@ Register it in `ScenarioRegistry.All`. `verify` picks it up automatically.
 
 The scenarios are deliberately small and read top to bottom. If you are
 learning the way this platform models genomic data, start with
-`Scenarios/CoordinatesScenario.cs` and `Scenarios/AlgorithmsScenario.cs`, then
-follow the file-format scenarios in the order above. Each one links the concept
+`Scenarios/CoordinatesScenario.cs`, `Scenarios/AlgorithmsScenario.cs` and
+`Scenarios/PipelineScenario.cs`, then follow the file-format scenarios in the
+order above. Each one links the concept
 to the API it uses, which mirrors the corresponding guide in
 [`docs/guides/`](quick-start.md).

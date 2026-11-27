@@ -84,6 +84,7 @@ empty-prefix behavior.
 
 The roadmap sends alignment algorithms (Needleman–Wunsch, Smith–Waterman,
 seed-and-extend) to v1.2, seeded by these k-mers; they now live in
-[Pairwise alignment](pairwise-alignment.md). For reads and alignments to
-run metrics over, see [Streaming FASTQ](fastq.md) and [Working with
-SAM](sam.md).
+[Pairwise alignment](pairwise-alignment.md). To run these algorithms over
+streams of reads, see [Composable pipelines](pipeline.md). For reads and
+alignments to run metrics over, see [Streaming FASTQ](fastq.md) and
+[Working with SAM](sam.md).

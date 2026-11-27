@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <Title>Genomics.Pipeline</Title>
+    <Description>Genomics.Pipeline is the composable execution foundation for the Genomics .NET ecosystem. Provides typed streaming pipeline stages with cancellation, bounded concurrency, backpressure, error propagation, progress reporting, and minimal FASTQ stages, building on the sequenced domain and file-format packages.</Description>
+    <PackageId>Genomics.Pipeline</PackageId>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageTags>Genomics;Bioinformatics;Pipeline;Streaming;Async;FASTQ;dotnet-library</PackageTags>
+    <PackageReleaseNotes>First release: typed streaming IPipelineStage composition with IPipeline, PipelineContext, PipelineResult and PipelineExecutionOptions; cancellation, bounded concurrency, backpressure, fail-fast errors and progress counters; FASTQ source, quality filter, writer and counting stages.</PackageReleaseNotes>
+    <PackageProjectUrl>https://github.com/teklot/Genomics</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/teklot/Genomics.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Genomics.Core\Genomics.Core.csproj" />
+    <ProjectReference Include="..\Genomics.IO\Genomics.IO.csproj" />
+    <ProjectReference Include="..\Genomics.Sequencing\Genomics.Sequencing.csproj" />
+    <ProjectReference Include="..\Genomics.Sequences\Genomics.Sequences.csproj" />
+  </ItemGroup>
+
+</Project>

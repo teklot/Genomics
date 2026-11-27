@@ -169,6 +169,7 @@ internal static class Program
         writer.WriteLine("  coordinates   Coordinates, intervals, and regions");
         writer.WriteLine("  algorithms    Sequence algorithms (v1.1)");
         writer.WriteLine("  align         Pairwise alignment (v1.2)");
+        writer.WriteLine("  pipeline      Streaming pipelines (v1.3)");
         writer.WriteLine("  fasta         Reading and writing FASTA");
         writer.WriteLine("  fastq         FASTQ reads, gzip, and quality control");
         writer.WriteLine("  vcf           Inspecting variants in VCF");

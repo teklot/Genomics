@@ -14,6 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Genomics.Core\Genomics.Core.csproj" />
     <ProjectReference Include="..\Genomics.IO\Genomics.IO.csproj" />
+    <ProjectReference Include="..\Genomics.Pipeline\Genomics.Pipeline.csproj" />
   </ItemGroup>
 
 </Project>
